@@ -51,8 +51,8 @@ def distribuir_objetivo(total: int, n_personas: int, carga_fija: np.ndarray) -> 
 
 with st.sidebar:
     st.header("1. Carga de Archivos")
-    archivo_actual = st.file_uploader("Matriz de observaciones", type=["xlsx"])
-    archivo_anterior = st.file_uploader("Matriz de asignación anterior", type=["xlsx"])
+    archivo_actual = st.file_uploader("Matriz de repartición", type=["xlsx"])
+    archivo_anterior = st.file_uploader("Matriz de repartición asignación (anterior)", type=["xlsx"])
 
     st.header("2. Configuracion de pesos")
     peso_empresas = st.slider("Equilibrio de Empresas", 0.0, 5.0, 1.0, step=0.1)
