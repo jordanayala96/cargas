@@ -134,7 +134,7 @@ if archivo_actual and archivo_anterior:
                 objetivo_empresas = distribuir_objetivo(total_empresas, n_revisores, empresas_fijas)
                 objetivo_errores = distribuir_objetivo(total_errores, n_revisores, errores_fijos)
 
-                # Optimización 
+                # Optimización
                 n_empresas_nuevas = len(empresas_nuevas)
                 m = n_revisores
                 n_x = n_empresas_nuevas * m
@@ -224,6 +224,17 @@ if archivo_actual and archivo_anterior:
                     empresas_salida[col_id_actual].isin(asignacion_fija), "Continuidad carga anterior",
                     "Asignación equilibrada"
                 )
+                empresas_salida["continuidad_conservada"] = np.where(
+                    empresas_salida["criterio_asignacion"].eq("Continuidad carga anterior"),
+                    np.where(
+                        empresas_salida["carga_anterior"].eq(
+                            empresas_salida["asignado_actual"]
+                        ),
+                        "Sí",
+                        "No",
+                    ),
+                    "No aplica",
+                )
 
                 asignacion_filas = actual.copy()
                 asignacion_filas["errores_empresa"] = asignacion_filas[col_id_actual].map(errores_dict)
@@ -247,6 +258,11 @@ if archivo_actual and archivo_anterior:
                 resumen = resumen_general.merge(continuidad_resumen, on="revisor", how="left").fillna(0)
                 resumen["empresas_nuevas"] = resumen["empresas"] - resumen["empresas_continuidad"]
                 resumen["errores_nuevos"] = resumen["errores"] - resumen["errores_continuidad"]
+                resumen["promedio_errores_empresa"] = (resumen["errores"] / resumen["empresas"])
+
+                continuidad = empresas_salida[
+                    empresas_salida["criterio_asignacion"].eq("Continuidad carga anterior")
+                ].copy()
 
                 st.success("Asignación terminada")
 
@@ -269,7 +285,7 @@ if archivo_actual and archivo_anterior:
                         color_discrete_sequence=["#4b6efa", "#86859b"],
                         barmode="stack"
                     )
-                    
+
                     newnames = {'empresas_continuidad': 'Continuidad', 'empresas_nuevas': 'Nuevas'}
                     fig_empresas.for_each_trace(lambda t: t.update(name=newnames[t.name]))
                     st.plotly_chart(fig_empresas, use_container_width=True)
@@ -295,6 +311,7 @@ if archivo_actual and archivo_anterior:
                     resumen.to_excel(writer, sheet_name="Resumen", index=False)
                     empresas_salida.to_excel(writer, sheet_name="Empresas", index=False)
                     asignacion_filas.to_excel(writer, sheet_name="Asignacion", index=False)
+                    continuidad.to_excel(writer, sheet_name="Continuidad", index=False)
 
                 output.seek(0)
 
