@@ -22,7 +22,7 @@ st.markdown(
     """
     Herramienta para distribuir cargas de revisión de inconsistencias de la ENESEM.
     Permite trabajar con **Coordinaciones Zonales** (con continuidad del revisor)
-    y con **Planta Central** (asignación nueva equilibrada).
+    y con **Planta Central** (asignación equilibrada).
     """
 )
 
@@ -884,9 +884,9 @@ with tab_central:
     st.header("Planta Central")
     st.caption(
         """
-        Asigna una matriz nueva entre 2 y 10 revisores.
+        Asigna una matriz nueva entre 2 y 10 personas.
         Cada empresa se mantiene completa: todos sus errores quedan con
-        la misma persona. El algoritmo busca igualar simultáneamente
+        la misma persona. Se busca igualar el mismo 
         número de empresas y número de inconsistencias.
         """
     )
@@ -971,7 +971,7 @@ with tab_central:
                     use_container_width=True,
                 )
 
-            st.subheader("2. Revisores")
+            st.subheader("2. Personas a revisar")
 
             n_revisores_central = st.number_input(
                 "Número de personas que realizarán la validación",
@@ -989,12 +989,12 @@ with tab_central:
             if total_empresas_central < n_revisores_central:
                 st.error(
                     "No existen suficientes empresas para asignar "
-                    "al menos una empresa a cada revisor."
+                    "al menos una empresa a cada personas."
                 )
             else:
                 revisores_central = []
 
-                st.markdown("**Nombres de los revisores**")
+                st.markdown("**Nombres de las personas**")
 
                 columnas_nombres = st.columns(2)
 
@@ -1002,7 +1002,7 @@ with tab_central:
                     with columnas_nombres[i % 2]:
                         nombre = st.text_input(
                             f"Revisor {i + 1}",
-                            value=f"Revisor {i + 1}",
+                            value=f"Persona {i + 1}",
                             key=f"nombre_revisor_central_{i}",
                         )
 
