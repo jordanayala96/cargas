@@ -274,7 +274,7 @@ def construir_resumen(
     columna_id: str,
     columna_revisor: str = "asignado_actual",
 ) -> pd.DataFrame:
-    """Genera un resumen general por revisor."""
+    """Genera un resumen general por persona."""
     resumen = (
         empresas_salida.groupby(columna_revisor, as_index=False)
         .agg(
@@ -327,7 +327,7 @@ def mostrar_graficos_generales(resumen: pd.DataFrame):
             resumen,
             x="revisor",
             y="empresas",
-            title="Empresas por Revisor",
+            title="Empresas por persona",
             labels={
                 "revisor": "Revisor",
                 "empresas": "Cantidad de Empresas",
@@ -341,7 +341,7 @@ def mostrar_graficos_generales(resumen: pd.DataFrame):
             resumen,
             x="revisor",
             y="errores",
-            title="Inconsistencias por Revisor",
+            title="Inconsistencias por persona",
             labels={
                 "revisor": "Revisor",
                 "errores": "Cantidad de Inconsistencias",
@@ -1256,7 +1256,7 @@ with tab_central:
 
                         if empresas_divididas_central == 0:
                             st.success(
-                                "✅ Ninguna empresa fue dividida entre revisores."
+                                "✅ Ninguna empresa fue dividida entre personal a revisar."
                             )
                         else:
                             st.error(
